@@ -135,6 +135,10 @@ class ProcessingContext:
     disposition: UrlDisposition = UrlDisposition.COMPLETED
     error_message: str = ""
     enqueue_result: EnqueueResult | None = None
+    # 域名并发许可所有权标记：_domain_concurrency_processor 成功获取后置 True。
+    # 释放责任唯一归属 worker 的 finally（按此标记释放，恰好一次）；
+    # processor 自身从不 release，避免 stop/cancel 路径上的重复释放。
+    permit_acquired: bool = False
     # 管道注解（对标 Heritrix CrawlURI annotations）
     _annotations: list[tuple[str, str]] = field(default_factory=list)
 
@@ -239,7 +243,13 @@ async def _scheduled_requeue_or_fail(url: str, depth: int, deps: PipelineDeps) -
 
 
 async def _domain_concurrency_processor(ctx: ProcessingContext, deps: PipelineDeps) -> ProcessingContext:
-    """获取域名并发许可。失败时标记 terminal。"""
+    """获取域名并发许可。失败时标记 terminal。
+
+    许可所有权约定：try_acquire 成功后置 ctx.permit_acquired=True，
+    释放责任唯一归属 worker 的 finally（恰好释放一次）。
+    本处理器自身从不 release——包括获取后发现 stop_event 已置位的路径，
+    否则 worker 的 finally 会二次释放，造成计数漂移。
+    """
     if deps.stop_event.is_set():
         ctx.is_terminal = True
         ctx.outcome = UrlOutcome.STOPPED
@@ -253,8 +263,9 @@ async def _domain_concurrency_processor(ctx: ProcessingContext, deps: PipelineDe
         ctx.error_message = "domain_concurrency_full"
         ctx.annotate(AnnotationKey.REQUEUE_FAILURE, ctx.enqueue_result.value)
         return ctx
+    ctx.permit_acquired = True
     if deps.stop_event.is_set():
-        await deps.domain_concurrency.release(ctx.domain)
+        # 不自行 release——许可由 worker 的 finally 按 permit_acquired 统一释放
         ctx.is_terminal = True
         ctx.outcome = UrlOutcome.STOPPED
         ctx.disposition, ctx.enqueue_result = await _free_requeue_or_fail(ctx.url, ctx.depth, deps)
@@ -978,6 +989,8 @@ class AsyncCrawler:
             depth: int = 0
             domain: str = ""
             settle_entered = False
+            ctx: ProcessingContext | None = None
+            pipeline_done = False
             try:
                 result = await self._pop_domain_aware()
                 if result[0] is None:
@@ -999,8 +1012,13 @@ class AsyncCrawler:
                         pipeline.process(ctx, deps),
                         timeout=PROCESS_URL_TIMEOUT,
                     )
+                    pipeline_done = True
                 finally:
-                    await domain_concurrency.release(domain)
+                    # 许可释放责任唯一归属此处：仅当 processor 成功获取
+                    # （permit_acquired=True）才释放，且恰好一次；
+                    # stop/CancelledError/超时中断同样经由此处回收，不泄漏。
+                    if ctx.permit_acquired:
+                        await domain_concurrency.release(domain)
                 elapsed = time.monotonic() - t0
                 settle_entered = True
                 await self._settle_url(
@@ -1022,19 +1040,36 @@ class AsyncCrawler:
 
             except asyncio.CancelledError:
                 if url is not None and not settle_entered:
-                    disp, enq_result = await _free_requeue_or_fail(url, depth, deps)
-                    if disp != UrlDisposition.REQUEUED:
-                        await self._settle_url(
-                            url,
-                            depth,
-                            domain,
-                            0,
-                            UrlOutcome.STOPPED,
-                            disp,
-                            f"cancelled:{enq_result.value}",
-                            state=self._state,
-                            enqueue_result=enq_result,
-                        )
+                    if ctx is not None and (pipeline_done or ctx.is_terminal):
+                        # Pipeline 已作出终态决策（requeue / mark_completed）——
+                        # 按既有 disposition 结算，不重复入队；
+                        # REQUEUED 表示已重新入队，跳过结算避免进度/outcome 重复累计。
+                        if ctx.disposition != UrlDisposition.REQUEUED:
+                            await self._settle_url(
+                                url,
+                                depth,
+                                domain,
+                                0,
+                                ctx.outcome,
+                                ctx.disposition,
+                                ctx.error_message or "cancelled",
+                                state=self._state,
+                                enqueue_result=ctx.enqueue_result,
+                            )
+                    else:
+                        disp, enq_result = await _free_requeue_or_fail(url, depth, deps)
+                        if disp != UrlDisposition.REQUEUED:
+                            await self._settle_url(
+                                url,
+                                depth,
+                                domain,
+                                0,
+                                UrlOutcome.STOPPED,
+                                disp,
+                                f"cancelled:{enq_result.value}",
+                                state=self._state,
+                                enqueue_result=enq_result,
+                            )
                 if self._tracker:
                     self._tracker.remove(idx)
                 if self.signals:

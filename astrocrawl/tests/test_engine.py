@@ -1652,6 +1652,174 @@ class TestSendWebhook:
         assert "event=webhook_error" in caplog.text
 
 
+# ═══════════════════════════════════════════════════════════════════════
+# 域名并发许可所有权 — 恰好释放一次不变量
+# ═══════════════════════════════════════════════════════════════════════
+
+
+class FakeDomainConcurrencyLimiter:
+    """假域名并发限流器——计数 acquire/release，断言许可恰好释放一次。
+
+    on_acquire: 可选钩子，在 try_acquire 成功计数后同步调用
+    （用于在获取许可的瞬间置位 stop_event，确定性复现"获取后立即停止"）。
+    """
+
+    def __init__(self, on_acquire=None):
+        self.active = 0
+        self.acquire_calls = 0
+        self.release_calls = 0
+        self._on_acquire = on_acquire
+
+    async def try_acquire(self, domain: str) -> bool:
+        self.acquire_calls += 1
+        self.active += 1
+        if self._on_acquire is not None:
+            self._on_acquire()
+        return True
+
+    async def release(self, domain: str) -> None:
+        self.release_calls += 1
+        self.active -= 1
+
+
+class TestDomainPermitOwnership:
+    """许可不变量：任何一次成功获取的许可，必须且只能释放一次。
+
+    覆盖三条路径：正常完成、获取后立即停止、pipeline 抛出 CancelledError。
+    均断言许可计数回到零、进度不重复累计。
+    """
+
+    def _setup(self, test_config, fake_state, dc):
+        crawler = _make_crawler(test_config)
+        crawler._state = fake_state
+        dl = DomainRateLimiter(test_config)
+        deps = crawler._build_pipeline_deps(dl, dc, None)
+        return crawler, dl, deps
+
+    async def test_normal_completion_releases_permit_exactly_once(self, test_config, fake_state):
+        """正常完成：worker finally 释放恰好一次，进度恰好 +1。"""
+        dc = FakeDomainConcurrencyLimiter()
+        crawler, dl, deps = self._setup(test_config, fake_state, dc)
+
+        async def _complete(ctx, deps):
+            await deps.state.mark_completed(ctx.url, depth=ctx.depth, outcome=UrlOutcome.OK.value)
+            ctx.outcome = UrlOutcome.OK
+            ctx.disposition = UrlDisposition.COMPLETED
+            return ctx
+
+        pipeline = Pipeline(_domain_concurrency_processor, _complete)
+        url = "https://example.com/ok"
+        await fake_state.push_to_queue_single(url, 0, "example.com")
+
+        task = asyncio.create_task(crawler._worker(0, dl, dc, None, pipeline, deps))
+        await asyncio.sleep(0.2)
+        crawler._stop_event.set()
+        await asyncio.wait_for(task, timeout=2.0)
+
+        assert dc.acquire_calls == 1
+        assert dc.release_calls == 1
+        assert dc.active == 0
+        assert crawler._progress_layers[0][0] == 1  # 进度恰好 +1
+        assert crawler._crawl_stats.outcomes.get("ok", 0) == 1
+
+    async def test_stop_after_acquire_releases_permit_exactly_once(self, test_config, fake_state):
+        """获取后立即停止：processor 不自释放，worker finally 释放恰好一次。
+
+        旧实现中 processor 自释放 + worker finally 再释放 → release_calls == 2，
+        计数漂移（active == -1）。
+        """
+        dc = FakeDomainConcurrencyLimiter()
+        crawler, dl, deps = self._setup(test_config, fake_state, dc)
+        # 在 try_acquire 成功的瞬间置位 stop_event → 命中 post-acquire stop 分支
+        dc._on_acquire = crawler._stop_event.set
+
+        reached = []
+
+        async def _should_not_reach(ctx, deps):
+            reached.append(ctx.url)
+            return ctx
+
+        pipeline = Pipeline(_domain_concurrency_processor, _should_not_reach)
+        url = "https://example.com/stop"
+        await fake_state.push_to_queue_single(url, 0, "example.com")
+
+        await asyncio.wait_for(crawler._worker(0, dl, dc, None, pipeline, deps), timeout=2.0)
+
+        assert reached == []  # terminal 后不再进入后续 processor
+        assert dc.acquire_calls == 1
+        assert dc.release_calls == 1  # 恰好一次，无重复释放
+        assert dc.active == 0
+        # URL 已免费重新入队；进度与 outcome 不累计
+        assert await fake_state.queue_size() == 1
+        assert await fake_state.in_flight_count() == 0
+        assert crawler._progress_layers[0][0] == 0
+        assert crawler._crawl_stats.completed_urls == 0
+
+    async def test_cancelled_pipeline_releases_permit_and_requeues_once(self, test_config, fake_state):
+        """pipeline 抛出 CancelledError：许可不泄漏，URL 重新入队恰好一次，进度不累计。"""
+        dc = FakeDomainConcurrencyLimiter()
+        crawler, dl, deps = self._setup(test_config, fake_state, dc)
+
+        async def _cancelled(ctx, deps):
+            raise asyncio.CancelledError()
+
+        pipeline = Pipeline(_domain_concurrency_processor, _cancelled)
+        url = "https://example.com/cancel"
+        await fake_state.push_to_queue_single(url, 0, "example.com")
+
+        await asyncio.wait_for(crawler._worker(0, dl, dc, None, pipeline, deps), timeout=2.0)
+
+        assert dc.acquire_calls == 1
+        assert dc.release_calls == 1  # 中断路径同样回收许可，不泄漏
+        assert dc.active == 0
+        assert await fake_state.queue_size() == 1  # 免费重新入队恰好一次
+        assert await fake_state.in_flight_count() == 0
+        assert crawler._progress_layers[0][0] == 0  # 进度不重复累计
+        assert crawler._crawl_stats.completed_urls == 0
+
+    async def test_stop_before_acquire_no_release(self, test_config, fake_state):
+        """获取前停止：未获取许可，worker finally 不得释放（无 release-without-acquire）。"""
+        dc = FakeDomainConcurrencyLimiter()
+        crawler, dl, deps = self._setup(test_config, fake_state, dc)
+        pipeline = Pipeline(_domain_concurrency_processor)
+        url = "https://example.com/pre-stop"
+        await fake_state.push_to_queue_single(url, 0, "example.com")
+
+        # pop 之后、pipeline 之前置位 stop_event → processor 走 pre-acquire stop 分支
+        original_pop = crawler._pop_domain_aware
+
+        async def _pop_then_stop():
+            result = await original_pop()
+            crawler._stop_event.set()
+            return result
+
+        crawler._pop_domain_aware = _pop_then_stop
+
+        await asyncio.wait_for(crawler._worker(0, dl, dc, None, pipeline, deps), timeout=2.0)
+
+        assert dc.acquire_calls == 0
+        assert dc.release_calls == 0  # 未获取 → 不释放
+        assert dc.active == 0
+        assert await fake_state.queue_size() == 1  # 已重新入队
+        assert crawler._progress_layers[0][0] == 0
+
+    async def test_processor_marks_ownership_without_self_release(self, test_config, fake_state):
+        """processor 单元级：获取后 stop → 置 permit_acquired，自身不 release。"""
+        dc = FakeDomainConcurrencyLimiter()
+        crawler, dl, deps = self._setup(test_config, fake_state, dc)
+        dc._on_acquire = deps.stop_event.set
+
+        ctx = ProcessingContext(url="https://example.com/x", depth=0, domain="example.com")
+        ctx = await _domain_concurrency_processor(ctx, deps)
+
+        assert ctx.is_terminal
+        assert ctx.outcome == UrlOutcome.STOPPED
+        assert ctx.permit_acquired is True
+        assert dc.acquire_calls == 1
+        assert dc.release_calls == 0  # 释放责任已移交 worker finally
+        assert dc.active == 1  # 许可仍持有，等待 worker 释放
+
+
 # ---------------------------------------------------------------------------
 # TestCreateCrawler — create_crawler() 入口检查
 # ---------------------------------------------------------------------------
