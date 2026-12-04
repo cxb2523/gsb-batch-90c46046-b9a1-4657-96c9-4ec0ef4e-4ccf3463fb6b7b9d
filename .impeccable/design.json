@@ -1,0 +1,699 @@
+{
+	"schemaVersion": 2,
+	"generatedAt": "2026-11-24T20:05:30Z",
+	"title": "Design System: Mongonaut",
+	"extensions": {
+		"tokenFormat": "Colors are hex values in src/app/tokens.css, in two tiers: ramps, which only that file references, and roles, which everything else consumes as var(--mgn-role) or as a utility from globals.css.",
+		"colorMeta": {
+			"surface-content": {
+				"role": "neutral",
+				"displayName": "Surface content",
+				"canonical": "#ffffff",
+				"dark": "#1e1f22",
+				"cssVar": "--mgn-surface-content",
+				"tonalRamp": [
+					"#000000",
+					"#27282e",
+					"#383a42",
+					"#494b57",
+					"#5a5d6b",
+					"#6c707e",
+					"#818594",
+					"#a8adbd",
+					"#c9ccd6",
+					"#d3d5db",
+					"#dfe1e5",
+					"#ebecf0",
+					"#f7f8fa",
+					"#ffffff"
+				]
+			},
+			"surface-chrome": {
+				"role": "neutral",
+				"displayName": "Surface chrome",
+				"canonical": "#f7f8fa",
+				"dark": "#2b2d30",
+				"cssVar": "--mgn-surface-chrome",
+				"tonalRamp": [
+					"#000000",
+					"#27282e",
+					"#383a42",
+					"#494b57",
+					"#5a5d6b",
+					"#6c707e",
+					"#818594",
+					"#a8adbd",
+					"#c9ccd6",
+					"#d3d5db",
+					"#dfe1e5",
+					"#ebecf0",
+					"#f7f8fa",
+					"#ffffff"
+				]
+			},
+			"surface-inverse": {
+				"role": "neutral",
+				"displayName": "Surface inverse",
+				"canonical": "#27282e",
+				"dark": "#393b40",
+				"cssVar": "--mgn-surface-inverse",
+				"tonalRamp": [
+					"#000000",
+					"#27282e",
+					"#383a42",
+					"#494b57",
+					"#5a5d6b",
+					"#6c707e",
+					"#818594",
+					"#a8adbd",
+					"#c9ccd6",
+					"#d3d5db",
+					"#dfe1e5",
+					"#ebecf0",
+					"#f7f8fa",
+					"#ffffff"
+				]
+			},
+			"separator": {
+				"role": "neutral",
+				"displayName": "Separator",
+				"canonical": "#ebecf0",
+				"dark": "#393b40",
+				"cssVar": "--mgn-separator",
+				"tonalRamp": [
+					"#000000",
+					"#27282e",
+					"#383a42",
+					"#494b57",
+					"#5a5d6b",
+					"#6c707e",
+					"#818594",
+					"#a8adbd",
+					"#c9ccd6",
+					"#d3d5db",
+					"#dfe1e5",
+					"#ebecf0",
+					"#f7f8fa",
+					"#ffffff"
+				]
+			},
+			"control-border": {
+				"role": "neutral",
+				"displayName": "Control border",
+				"canonical": "#c9ccd6",
+				"dark": "#4e5157",
+				"cssVar": "--mgn-control-border",
+				"tonalRamp": [
+					"#000000",
+					"#27282e",
+					"#383a42",
+					"#494b57",
+					"#5a5d6b",
+					"#6c707e",
+					"#818594",
+					"#a8adbd",
+					"#c9ccd6",
+					"#d3d5db",
+					"#dfe1e5",
+					"#ebecf0",
+					"#f7f8fa",
+					"#ffffff"
+				]
+			},
+			"text": {
+				"role": "neutral",
+				"displayName": "Text",
+				"canonical": "#000000",
+				"dark": "#dfe1e5",
+				"cssVar": "--mgn-text",
+				"tonalRamp": [
+					"#000000",
+					"#27282e",
+					"#383a42",
+					"#494b57",
+					"#5a5d6b",
+					"#6c707e",
+					"#818594",
+					"#a8adbd",
+					"#c9ccd6",
+					"#d3d5db",
+					"#dfe1e5",
+					"#ebecf0",
+					"#f7f8fa",
+					"#ffffff"
+				]
+			},
+			"text-secondary": {
+				"role": "neutral",
+				"displayName": "Text secondary",
+				"canonical": "#6c707e",
+				"dark": "#9da0a8",
+				"cssVar": "--mgn-text-secondary",
+				"tonalRamp": [
+					"#000000",
+					"#27282e",
+					"#383a42",
+					"#494b57",
+					"#5a5d6b",
+					"#6c707e",
+					"#818594",
+					"#a8adbd",
+					"#c9ccd6",
+					"#d3d5db",
+					"#dfe1e5",
+					"#ebecf0",
+					"#f7f8fa",
+					"#ffffff"
+				]
+			},
+			"text-disabled": {
+				"role": "neutral",
+				"displayName": "Text disabled",
+				"canonical": "#a8adbd",
+				"dark": "#868a91",
+				"cssVar": "--mgn-text-disabled",
+				"tonalRamp": [
+					"#000000",
+					"#27282e",
+					"#383a42",
+					"#494b57",
+					"#5a5d6b",
+					"#6c707e",
+					"#818594",
+					"#a8adbd",
+					"#c9ccd6",
+					"#d3d5db",
+					"#dfe1e5",
+					"#ebecf0",
+					"#f7f8fa",
+					"#ffffff"
+				]
+			},
+			"state-hover": {
+				"role": "neutral",
+				"displayName": "State hover",
+				"canonical": "#ebecf0",
+				"dark": "#393b40",
+				"cssVar": "--mgn-state-hover",
+				"tonalRamp": [
+					"#000000",
+					"#27282e",
+					"#383a42",
+					"#494b57",
+					"#5a5d6b",
+					"#6c707e",
+					"#818594",
+					"#a8adbd",
+					"#c9ccd6",
+					"#d3d5db",
+					"#dfe1e5",
+					"#ebecf0",
+					"#f7f8fa",
+					"#ffffff"
+				]
+			},
+			"state-pressed": {
+				"role": "neutral",
+				"displayName": "State pressed",
+				"canonical": "#dfe1e5",
+				"dark": "#4e5157",
+				"cssVar": "--mgn-state-pressed",
+				"tonalRamp": [
+					"#000000",
+					"#27282e",
+					"#383a42",
+					"#494b57",
+					"#5a5d6b",
+					"#6c707e",
+					"#818594",
+					"#a8adbd",
+					"#c9ccd6",
+					"#d3d5db",
+					"#dfe1e5",
+					"#ebecf0",
+					"#f7f8fa",
+					"#ffffff"
+				]
+			},
+			"selection": {
+				"role": "brand",
+				"displayName": "Selection",
+				"canonical": "#f4d6f9",
+				"dark": "#55305f",
+				"cssVar": "--mgn-selection",
+				"tonalRamp": [
+					"#6a0f7c",
+					"#7d1292",
+					"#9716b0",
+					"#b01bcc",
+					"#c725e5",
+					"#e291f0",
+					"#f4d6f9",
+					"#f9e9fb",
+					"#faeefc",
+					"#fdf7fe"
+				]
+			},
+			"brand-fill": {
+				"role": "brand",
+				"displayName": "Brand fill",
+				"canonical": "#c725e5",
+				"dark": "#c725e5",
+				"cssVar": "--mgn-brand-fill",
+				"tonalRamp": [
+					"#6a0f7c",
+					"#7d1292",
+					"#9716b0",
+					"#b01bcc",
+					"#c725e5",
+					"#e291f0",
+					"#f4d6f9",
+					"#f9e9fb",
+					"#faeefc",
+					"#fdf7fe"
+				]
+			},
+			"brand-mark": {
+				"role": "brand",
+				"displayName": "Brand mark",
+				"canonical": "#c725e5",
+				"dark": "#dd7bf0",
+				"cssVar": "--mgn-brand-mark",
+				"tonalRamp": [
+					"#6a0f7c",
+					"#7d1292",
+					"#9716b0",
+					"#b01bcc",
+					"#c725e5",
+					"#e291f0",
+					"#f4d6f9",
+					"#f9e9fb",
+					"#faeefc",
+					"#fdf7fe"
+				]
+			},
+			"brand-soft": {
+				"role": "brand",
+				"displayName": "Brand soft",
+				"canonical": "#faeefc",
+				"dark": "#36203c",
+				"cssVar": "--mgn-brand-soft",
+				"tonalRamp": [
+					"#6a0f7c",
+					"#7d1292",
+					"#9716b0",
+					"#b01bcc",
+					"#c725e5",
+					"#e291f0",
+					"#f4d6f9",
+					"#f9e9fb",
+					"#faeefc",
+					"#fdf7fe"
+				]
+			},
+			"text-link": {
+				"role": "brand",
+				"displayName": "Text link",
+				"canonical": "#b01bcc",
+				"dark": "#e59bf4",
+				"cssVar": "--mgn-text-link",
+				"tonalRamp": [
+					"#6a0f7c",
+					"#7d1292",
+					"#9716b0",
+					"#b01bcc",
+					"#c725e5",
+					"#e291f0",
+					"#f4d6f9",
+					"#f9e9fb",
+					"#faeefc",
+					"#fdf7fe"
+				]
+			},
+			"focus": {
+				"role": "brand",
+				"displayName": "Focus",
+				"canonical": "#c725e5",
+				"dark": "#dd7bf0",
+				"cssVar": "--mgn-focus",
+				"tonalRamp": [
+					"#6a0f7c",
+					"#7d1292",
+					"#9716b0",
+					"#b01bcc",
+					"#c725e5",
+					"#e291f0",
+					"#f4d6f9",
+					"#f9e9fb",
+					"#faeefc",
+					"#fdf7fe"
+				]
+			},
+			"danger": {
+				"role": "danger",
+				"displayName": "Danger",
+				"canonical": "#cc3645",
+				"dark": "#e37774",
+				"cssVar": "--mgn-danger",
+				"tonalRamp": ["#ad2b38", "#bc303e", "#cc3645", "#db3b4b", "#fad4d8", "#fff7f7"]
+			},
+			"danger-fill": {
+				"role": "danger",
+				"displayName": "Danger fill",
+				"canonical": "#cc3645",
+				"dark": "#b55252",
+				"cssVar": "--mgn-danger-fill",
+				"tonalRamp": ["#ad2b38", "#bc303e", "#cc3645", "#db3b4b", "#fad4d8", "#fff7f7"]
+			},
+			"success": {
+				"role": "success",
+				"displayName": "Success",
+				"canonical": "#1f7536",
+				"dark": "#73bd79",
+				"cssVar": "--mgn-success",
+				"tonalRamp": ["#1f7536", "#208a3c", "#c5e5cc", "#f2fcf3"]
+			},
+			"warning": {
+				"role": "warning",
+				"displayName": "Warning",
+				"canonical": "#c27d04",
+				"dark": "#f2c55c",
+				"cssVar": "--mgn-warning",
+				"tonalRamp": ["#c27d04", "#fed277", "#fffaeb"]
+			}
+		},
+		"reservedColors": {
+			"note": "Applied by no component. Reserved for data visualization. Not interface colors.",
+			"tokens": [
+				{
+					"cssVar": "--mgn-series-1",
+					"light": "#c725e5",
+					"dark": "#dd7bf0"
+				},
+				{
+					"cssVar": "--mgn-series-2",
+					"light": "#3574f0",
+					"dark": "#548af7"
+				},
+				{
+					"cssVar": "--mgn-series-3",
+					"light": "#039ba1",
+					"dark": "#24a394"
+				},
+				{
+					"cssVar": "--mgn-series-4",
+					"light": "#834df0",
+					"dark": "#a571e6"
+				},
+				{
+					"cssVar": "--mgn-series-5",
+					"light": "#e56d17",
+					"dark": "#c77d55"
+				}
+			]
+		},
+		"typographyMeta": {
+			"title": {
+				"displayName": "Title",
+				"purpose": "Page titles and the wordmark. 20/24 semibold."
+			},
+			"heading": {
+				"displayName": "Heading",
+				"purpose": "Dialog, card and section headings. 16/20 semibold."
+			},
+			"default": {
+				"displayName": "Default",
+				"purpose": "All single line interface text. 13/16."
+			},
+			"paragraph": {
+				"displayName": "Paragraph",
+				"purpose": "Text that wraps. 13/18."
+			},
+			"small": {
+				"displayName": "Small",
+				"purpose": "Hints, metrics, secondary lines. 12/16."
+			},
+			"code": {
+				"displayName": "Code",
+				"purpose": "JetBrains Mono 13/22. Documents, editors, index specs, variable names."
+			}
+		},
+		"fontFeatures": {
+			"global": "none",
+			"textRendering": "auto",
+			"note": "Comparable numbers use tabular figures."
+		},
+		"shadows": [
+			{
+				"name": "tooltip",
+				"value": "0 3px 12px rgb(27 31 38 / 0.18)",
+				"purpose": "shadow-sm. Tooltips."
+			},
+			{
+				"name": "popup",
+				"value": "0 6px 20px rgb(145 145 145 / 0.47)",
+				"purpose": "shadow-md. Menus, selects, popovers."
+			},
+			{
+				"name": "dialog",
+				"value": "0 8px 40px rgb(0 0 0 / 0.3)",
+				"purpose": "shadow-lg. Dialogs and sheets."
+			}
+		],
+		"motion": [
+			{
+				"name": "sidebar-slide",
+				"value": "200ms linear",
+				"purpose": "The only layout animation in the system. Sidebar width, left and right during offcanvas collapse."
+			},
+			{
+				"name": "overlay-enter",
+				"value": "200ms, zoom from 95% with a fade",
+				"purpose": "Dialog, alert dialog and sheet enter and exit."
+			},
+			{
+				"name": "state-transition",
+				"value": "transition-colors",
+				"purpose": "Controls, rows and tabs. Color only, never layout."
+			},
+			{
+				"name": "skeleton-pulse",
+				"value": "animate-pulse on a hover fill block",
+				"purpose": "The only loading affordance. No spinners anywhere in the product."
+			}
+		],
+		"breakpoints": [
+			{
+				"name": "md",
+				"value": "768px",
+				"purpose": "The only breakpoint in the system. Defined once in useIsMobile as MOBILE_BREAKPOINT and mirrored by Tailwind's md:. Below it, the sidebar becomes an 18rem sheet behind a fixed two-row header."
+			}
+		],
+		"dimensions": [
+			{
+				"name": "sidebar-width",
+				"value": "350px",
+				"purpose": "Desktop rail. Set by the app shell as --sidebar-width, overriding the sidebar component's own 16rem default."
+			},
+			{
+				"name": "sidebar-width-mobile",
+				"value": "18rem",
+				"purpose": "Mobile sheet."
+			},
+			{
+				"name": "sidebar-width-icon",
+				"value": "3rem",
+				"purpose": "Icon-collapsed rail."
+			},
+			{
+				"name": "mobile-header",
+				"value": "3.5rem chrome + 3rem breadcrumb",
+				"purpose": "Fixed top bars below 768px, cleared by 7rem of content top margin."
+			},
+			{
+				"name": "height-control",
+				"value": "1.75rem desktop, 2.25rem touch",
+				"purpose": "Buttons, inputs, selects."
+			},
+			{
+				"name": "height-control-slim",
+				"value": "1.5rem desktop, 2rem touch",
+				"purpose": "Small buttons."
+			},
+			{
+				"name": "height-toolbar",
+				"value": "1.625rem desktop, 2.25rem touch",
+				"purpose": "Icon buttons."
+			},
+			{
+				"name": "height-row",
+				"value": "1.5rem desktop, 2.25rem touch",
+				"purpose": "Tree and popup rows."
+			},
+			{
+				"name": "height-header",
+				"value": "2.5rem desktop, 3rem touch",
+				"purpose": "Headers and tab strips."
+			}
+		],
+		"focusRing": {
+			"value": "outline: 2px solid var(--mgn-focus)",
+			"purpose": "focus-fill on filled controls with a 1px gap, focus-field replacing a border, focus-row inside rows and tabs."
+		}
+	},
+	"components": [
+		{
+			"name": "Primary Button",
+			"kind": "button",
+			"refersTo": "button-primary",
+			"description": "The one default action of a region.",
+			"html": "<button class=\"ds-primary\">Run find</button>",
+			"css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 1.75rem; padding: 0 0.75rem; border-radius: 4px; font-family: var(--mgn-font-ui), ui-sans-serif, sans-serif; font-size: 0.8125rem; line-height: 1rem; cursor: pointer; border: 0; background: var(--mgn-brand-fill); color: var(--mgn-on-brand); } .ds-primary:hover { background: var(--mgn-brand-fill-hover); } .ds-primary:active { background: var(--mgn-brand-fill-pressed); } .ds-primary:focus-visible { outline: 2px solid var(--mgn-focus); outline-offset: 1px; }"
+		},
+		{
+			"name": "Outline Button",
+			"kind": "button",
+			"refersTo": "button-outline",
+			"description": "Every other button with a label.",
+			"html": "<button class=\"ds-outline\">Cancel</button>",
+			"css": ".ds-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 1.75rem; padding: 0 0.75rem; border-radius: 4px; font-family: var(--mgn-font-ui), ui-sans-serif, sans-serif; font-size: 0.8125rem; line-height: 1rem; cursor: pointer; border: 1px solid var(--mgn-control-border); background: var(--mgn-control-button); color: var(--mgn-text); } .ds-outline:hover { border-color: var(--mgn-control-border-hover); } .ds-outline:focus-visible { outline: 2px solid var(--mgn-focus); outline-offset: 1px; }"
+		},
+		{
+			"name": "Search Input",
+			"kind": "input",
+			"refersTo": "input",
+			"description": "A field at control height.",
+			"html": "<input class=\"ds-input\" placeholder=\"Search databases &amp; collections...\">",
+			"css": ".ds-input { box-sizing: border-box; height: 1.75rem; padding: 0 0.5rem; border: 1px solid var(--mgn-control-border); border-radius: 4px; background: var(--mgn-control); color: var(--mgn-text); font-family: var(--mgn-font-ui), ui-sans-serif, sans-serif; font-size: 0.8125rem; line-height: 1rem; } .ds-input::placeholder { color: var(--mgn-text-secondary); } .ds-input:focus-visible { outline: 2px solid var(--mgn-focus); outline-offset: -1px; }"
+		},
+		{
+			"name": "Tree Row",
+			"kind": "navigation",
+			"refersTo": "tree-row-active",
+			"description": "A collection in the sidebar, selected by fill.",
+			"html": "<a class=\"ds-row\"><span>orders</span><span class=\"ds-row-meta\">240 / 41.4 kB</span></a>",
+			"css": ".ds-row { display: flex; justify-content: space-between; align-items: center; height: 1.5rem; padding: 0 0.5rem; border-radius: 4px; background: var(--mgn-selection); color: var(--mgn-text); font-family: var(--mgn-font-ui), ui-sans-serif, sans-serif; font-size: 0.8125rem; line-height: 1rem; } .ds-row-meta { color: var(--mgn-on-selection-secondary); font-size: 0.75rem; font-variant-numeric: tabular-nums; }"
+		},
+		{
+			"name": "Framed Panel",
+			"kind": "container",
+			"refersTo": "dialog",
+			"description": "Chrome header, content body, one 8px frame.",
+			"html": "<div class=\"ds-panel\"><div class=\"ds-panel-head\">Edit</div><div class=\"ds-panel-body\">{ }</div></div>",
+			"css": ".ds-panel { overflow: hidden; border: 1px solid var(--mgn-separator); border-radius: 8px; color: var(--mgn-text); font-family: var(--mgn-font-ui), ui-sans-serif, sans-serif; font-size: 0.8125rem; line-height: 1rem; } .ds-panel-head { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--mgn-separator); background: var(--mgn-surface-chrome); } .ds-panel-body { padding: 0.75rem; background: var(--mgn-surface-content); font-family: var(--mgn-font-code), monospace; }"
+		},
+		{
+			"name": "Banner",
+			"kind": "feedback",
+			"refersTo": "dialog",
+			"description": "The inline status message.",
+			"html": "<div class=\"ds-banner\">Query failed</div>",
+			"css": ".ds-banner { padding: 0.75rem; border: 1px solid var(--mgn-danger-line); border-radius: 8px; background: var(--mgn-danger-soft); color: var(--mgn-text); font-family: var(--mgn-font-ui), ui-sans-serif, sans-serif; font-size: 0.8125rem; line-height: 1rem; }"
+		},
+		{
+			"name": "Badge",
+			"kind": "badge",
+			"refersTo": "button-primary",
+			"description": "A 20px chip.",
+			"html": "<span class=\"ds-badge\">Read-only</span>",
+			"css": ".ds-badge { display: inline-flex; align-items: center; height: 1.25rem; padding: 0 0.375rem; border-radius: 4px; background: var(--mgn-brand-soft); color: var(--mgn-on-brand-soft); font-family: var(--mgn-font-ui), sans-serif; font-size: 0.75rem; }"
+		}
+	],
+	"narrative": {
+		"northStar": "The Tool Window",
+		"overview": "Mongonaut looks like a tool window: quiet gray chrome around a content surface where the documents live. Regions meet at 1px separators, controls are small and exact, and color appears only when it carries a state or marks the one default action.\n\nThe system is abstracted from an IDE interface kit. It takes over the kit's roles, proportions and rules. It does not take over its blue accent, its icons or any product marks. Magenta is Mongonaut's accent.",
+		"keyCharacteristics": [
+			"Gray chrome around a content surface that is the lightest in light and the darkest in dark",
+			"One magenta accent, as a fill with white text",
+			"Selection by fill, with unchanged text",
+			"13px default type in two weights",
+			"28px controls and 24px rows on desktop, a larger ladder on touch",
+			"3, 4 and 8px radii, no pills",
+			"Shadows only on surfaces that left the page"
+		],
+		"rules": [
+			{
+				"name": "The Role Rule",
+				"body": "Only tokens.css may reference a ramp or write a color value. Components use utilities, and third party editors receive var(--mgn-role).",
+				"section": "architecture"
+			},
+			{
+				"name": "The Swap Rule",
+				"body": "Changing the accent means replacing the --mgn-brand-* ramp and --mgn-on-brand in both themes. If a component has to change too, a role is missing.",
+				"section": "architecture"
+			},
+			{
+				"name": "The Content Extreme Rule",
+				"body": "Content is the lightest surface in the light theme and the darkest in the dark theme. Chrome always sits between content and ink.",
+				"section": "colors"
+			},
+			{
+				"name": "The Three Fills Rule",
+				"body": "Hover and pressed are neutral, selection is accent tinted. They are never interchangeable: hover must not look selected.",
+				"section": "colors"
+			},
+			{
+				"name": "The Steady Text Rule",
+				"body": "Selection changes the fill only. Label color and weight stay as they are, secondary text moves to selection-secondary to keep its contrast, on hovered rows as well.",
+				"section": "colors"
+			},
+			{
+				"name": "The Accent Step Rule",
+				"body": "#c725e5 is a fill in both themes and a line on light surfaces. Text and everything on dark surfaces uses the neighboring steps, which keep their contrast.",
+				"section": "colors"
+			},
+			{
+				"name": "The Danger Ground Rule",
+				"body": "Danger text sits on content, chrome or danger-soft, never on the hover or selection fill. Destructive actions hover with danger-soft.",
+				"section": "colors"
+			},
+			{
+				"name": "The Two Weights Rule",
+				"body": "Regular and semibold. No medium, no bold.",
+				"section": "typography"
+			},
+			{
+				"name": "The Default Size Rule",
+				"body": "13px is the working size, 12px the minimum. Inputs use 16px below 768px so phones do not zoom.",
+				"section": "typography"
+			},
+			{
+				"name": "The Tabular Rule",
+				"body": "Numbers a user may compare use tabular figures.",
+				"section": "typography"
+			},
+			{
+				"name": "The Sentence Case Rule",
+				"body": "No uppercase styling and no letter spacing.",
+				"section": "typography"
+			},
+			{
+				"name": "The Single Breakpoint Rule",
+				"body": "768px is the only breakpoint, defined in useIsMobile and mirrored by md:.",
+				"section": "spacing"
+			},
+			{
+				"name": "The One Default Rule",
+				"body": "at most one accent button per region. Dialogs put Cancel first and the default action last.",
+				"section": "components"
+			}
+		],
+		"dos": [
+			"Use roles through utilities.",
+			"Give each region one accent button.",
+			"Use the height variables.",
+			"Pair every status color with an icon or a word.",
+			"Put Cancel first and the default action last."
+		],
+		"donts": [
+			"Don't write a color value or a ramp variable outside tokens.css.",
+			"Don't use brand-fill as a text color or as a line on a dark surface.",
+			"Don't put two accent buttons in one region.",
+			"Don't add a shadow to anything that scrolls with the page.",
+			"Don't signal selection with bold text, or hover with the selection fill.",
+			"Don't hardcode a control height. Use the height variables.",
+			"Don't animate layout. Only color changes and the sidebar's width and position. Menus, selects and popovers open and close without animation.",
+			"Don't add a second accent. --mgn-series-* is for data visualization only."
+		]
+	}
+}

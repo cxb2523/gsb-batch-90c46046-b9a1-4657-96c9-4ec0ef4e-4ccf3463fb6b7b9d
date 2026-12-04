@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Utility names for the roles in tokens.css. The first block keeps the names the
+  component base already uses, the second adds the roles it has no name for.
+*/
+@theme inline {
+	--color-background: var(--mgn-surface-content);
+	--color-foreground: var(--mgn-text);
+	--color-card: var(--mgn-surface-chrome);
+	--color-card-foreground: var(--mgn-text);
+	--color-popover: var(--mgn-surface-popup);
+	--color-popover-foreground: var(--mgn-text);
+	--color-primary: var(--mgn-brand-fill);
+	--color-primary-foreground: var(--mgn-on-brand);
+	--color-secondary: var(--mgn-state-hover);
+	--color-secondary-foreground: var(--mgn-text);
+	--color-muted: var(--mgn-surface-chrome);
+	--color-muted-foreground: var(--mgn-text-secondary);
+	--color-accent: var(--mgn-state-hover);
+	--color-accent-foreground: var(--mgn-text);
+	--color-destructive: var(--mgn-danger);
+	--color-destructive-foreground: var(--mgn-on-status);
+	--color-border: var(--mgn-separator);
+	--color-input: var(--mgn-control-border);
+	--color-ring: var(--mgn-focus);
+	--color-brand: var(--mgn-brand-mark);
+	--color-sidebar: var(--mgn-surface-chrome);
+	--color-sidebar-foreground: var(--mgn-text);
+	--color-sidebar-border: var(--mgn-separator-region);
+	--color-chart-1: var(--mgn-series-1);
+	--color-chart-2: var(--mgn-series-2);
+	--color-chart-3: var(--mgn-series-3);
+	--color-chart-4: var(--mgn-series-4);
+	--color-chart-5: var(--mgn-series-5);
+
+	--color-chrome: var(--mgn-surface-chrome);
+	--color-inverse: var(--mgn-surface-inverse);
+	--color-inverse-foreground: var(--mgn-on-inverse);
+	--color-inverse-success: var(--mgn-on-inverse-success);
+	--color-inverse-danger: var(--mgn-on-inverse-danger);
+	--color-scrim: var(--mgn-scrim);
+	--color-region: var(--mgn-separator-region);
+	--color-popup-border: var(--mgn-popup-border);
+	--color-link: var(--mgn-text-link);
+	--color-disabled: var(--mgn-control-disabled);
+	--color-disabled-foreground: var(--mgn-text-disabled);
+	--color-control: var(--mgn-control);
+	--color-control-button: var(--mgn-control-button);
+	--color-control-button-pressed: var(--mgn-control-button-pressed);
+	--color-control-border: var(--mgn-control-border);
+	--color-control-border-hover: var(--mgn-control-border-hover);
+	--color-control-border-pressed: var(--mgn-control-border-pressed);
+	--color-field-disabled: var(--mgn-field-disabled);
+	--color-field-disabled-border: var(--mgn-field-disabled-border);
+	--color-track: var(--mgn-track);
+	--color-hover: var(--mgn-state-hover);
+	--color-pressed: var(--mgn-state-pressed);
+	--color-selection: var(--mgn-selection);
+	--color-selection-secondary: var(--mgn-on-selection-secondary);
+	--color-primary-hover: var(--mgn-brand-fill-hover);
+	--color-primary-pressed: var(--mgn-brand-fill-pressed);
+	--color-brand-soft: var(--mgn-brand-soft);
+	--color-brand-soft-foreground: var(--mgn-on-brand-soft);
+	--color-on-status: var(--mgn-on-status);
+	--color-danger-fill: var(--mgn-danger-fill);
+	--color-danger-fill-hover: var(--mgn-danger-fill-hover);
+	--color-danger-fill-pressed: var(--mgn-danger-fill-pressed);
+	--color-danger-mark: var(--mgn-danger-mark);
+	--color-danger-soft: var(--mgn-danger-soft);
+	--color-danger-line: var(--mgn-danger-line);
+	--color-success: var(--mgn-success);
+	--color-success-fill: var(--mgn-success-fill);
+	--color-success-soft: var(--mgn-success-soft);
+	--color-success-line: var(--mgn-success-line);
+	--color-warning: var(--mgn-warning);
+	--color-warning-soft: var(--mgn-warning-soft);
+	--color-warning-line: var(--mgn-warning-line);
+
+	--font-sans: var(--mgn-font-ui), ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-mono: var(--mgn-font-code), ui-monospace, SFMono-Regular, monospace;
+
+	--shadow-sm: var(--mgn-elevation-tooltip);
+	--shadow-md: var(--mgn-elevation-popup);
+	--shadow-lg: var(--mgn-elevation-dialog);
+}
+
+@theme {
+	/*
+	  Type ramp. `text-sm` is the default, `text-base` the heading and `text-xl` the
+	  one title per screen. Weights are regular and semibold, nothing in between.
+	*/
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1rem;
+	--text-sm: 0.8125rem;
+	--text-sm--line-height: 1rem;
+	--text-base: 1rem;
+	--text-base--line-height: 1.25rem;
+	--text-xl: 1.25rem;
+	--text-xl--line-height: 1.5rem;
+	--leading-paragraph: 1.125rem;
+	--leading-code: 1.375rem;
+
+	/* 3px marks and toolbar states, 4px controls and rows, 8px detached surfaces */
+	--radius-sm: 3px;
+	--radius-md: 4px;
+	--radius-lg: 8px;
+	--radius-xl: 8px;
+}
+
+/* Focus is one 2px line. Fills get a 1px gap, bordered controls replace their border. */
+@utility focus-fill {
+	outline: none;
+	&:focus-visible {
+		outline: 2px solid var(--mgn-focus);
+		outline-offset: 1px;
+	}
+}
+
+@utility focus-field {
+	outline: none;
+	&:focus-visible,
+	&[aria-invalid='true'] {
+		border-color: transparent;
+		outline: 2px solid var(--mgn-focus);
+		outline-offset: -1px;
+	}
+	&[aria-invalid='true'] {
+		outline-color: var(--mgn-danger-line);
+	}
+	&[aria-invalid='true']:focus-visible {
+		outline-color: var(--mgn-danger-mark);
+	}
+}
+
+@utility focus-row {
+	outline: none;
+	&:focus-visible {
+		outline: 2px solid var(--mgn-focus);
+		outline-offset: -2px;
+	}
+}
+
+@utility no-scrollbar {
+	scrollbar-width: none;
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		@apply border-border;
+	}
+
+	html {
+		scrollbar-gutter: stable;
+	}
+
+	body {
+		@apply bg-background text-foreground font-sans text-sm;
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background: var(--mgn-code-selection);
+	}
+
+	::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: var(--mgn-scrollbar);
+		border-radius: 4px;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: var(--mgn-scrollbar-hover);
+	}
+}
+
+/* json-edit-react ships fixed grays under its own --jer- prefix. */
+.jer-editor-container {
+	--jer-select-border: var(--mgn-control-border);
+	--jer-select-focus: var(--mgn-focus);
+	--jer-select-arrow: var(--mgn-text-secondary);
+	--jer-form-border: 1px solid var(--mgn-control-border);
+	--jer-form-border-focus: 1px solid var(--mgn-focus);
+	--jer-highlight-color: var(--mgn-code-selection);
+	--jer-icon-copy-color: var(--mgn-text-secondary);
+}
+
+html body[data-scroll-locked] {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+}
