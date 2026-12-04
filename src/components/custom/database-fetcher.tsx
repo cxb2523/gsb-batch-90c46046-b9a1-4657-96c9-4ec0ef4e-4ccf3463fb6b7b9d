@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, ReactNode, useContext, useState, useTransition } from 'react';
+import { createContext, ReactNode, useContext, useRef, useState, useTransition } from 'react';
 import {
 	collectSidebarDatabaseInformation,
 	getServerInfo,
@@ -52,6 +52,7 @@ export function DatabaseFetcher({ initial, children }: DatabaseFetcherProps) {
 	const [viewer, setViewer] = useState<ViewerInfo | undefined>(initial.viewer);
 	const [error, setError] = useState<string | undefined>(initial.error);
 	const [isPending, startTransition] = useTransition();
+	const inflightRef = useRef<Promise<void> | null>(null);
 
 	const fetchAllData = async () => {
 		try {
@@ -81,10 +82,21 @@ export function DatabaseFetcher({ initial, children }: DatabaseFetcherProps) {
 		}
 	};
 
-	const reloadData = async () => {
-		startTransition(() => {
-			void fetchAllData();
-		});
+	const reloadData = () => {
+		// Coalesce concurrent refreshes and resolve only once the fresh sidebar
+		// data (counts, sizes, write flags) has actually been fetched, so callers
+		// never navigate against a mid-operation snapshot.
+		if (!inflightRef.current) {
+			const inflight = new Promise<void>(resolve => {
+				startTransition(() => {
+					void fetchAllData().finally(resolve);
+				});
+			});
+			inflightRef.current = inflight.finally(() => {
+				if (inflightRef.current === inflight) inflightRef.current = null;
+			});
+		}
+		return inflightRef.current;
 	};
 
 	const globalReadonly = viewer?.globalReadonly ?? false;

@@ -10,6 +10,13 @@ import {
 import { CollectionStats, IndexSummary, ServerInfo } from '@/lib/types/mongo';
 import { env, envInt } from '@/lib/env';
 import { MongoConnectionError } from '@/lib/errors/mongo';
+import {
+	duplicateCollection as duplicateCollectionOperation,
+	renameCollection as renameCollectionOperation,
+	withNamespaceLocks,
+	type CollectionGateway,
+	type OperationOutcome,
+} from '@/lib/mongo/collection-ops';
 
 export type ControllerResult<T> = { success: true; data: T } | { success: false; error: string };
 
@@ -268,10 +275,11 @@ export class MongoController {
 		collectionName: string,
 		newName: string,
 	): Promise<ControllerResult<undefined>> {
-		return this.run('Could not rename the collection', async () => {
-			await this.client.db(dbName).renameCollection(collectionName, newName);
-			return undefined;
-		});
+		return this.runCollectionOperation('Could not rename the collection', gateway =>
+			withNamespaceLocks(dbName, [collectionName, newName], () =>
+				renameCollectionOperation(gateway, dbName, collectionName, newName),
+			),
+		);
 	}
 
 	public async duplicateCollection(
@@ -279,26 +287,75 @@ export class MongoController {
 		sourceName: string,
 		targetName: string,
 	): Promise<ControllerResult<undefined>> {
-		return this.run('Could not duplicate the collection', async () => {
-			const db = this.client.db(dbName);
-			const source = db.collection(sourceName);
+		return this.runCollectionOperation('Could not duplicate the collection', gateway =>
+			withNamespaceLocks(dbName, [sourceName, targetName], () =>
+				duplicateCollectionOperation(gateway, dbName, sourceName, targetName),
+			),
+		);
+	}
 
-			await source.aggregate([{ $match: {} }, { $out: targetName }]).toArray();
+	/**
+	 * Runs a collection-ops orchestration against the driver, translating its
+	 * outcome into ControllerResult and still handling connection failures.
+	 */
+	private async runCollectionOperation(
+		fallback: string,
+		task: (gateway: CollectionGateway) => Promise<OperationOutcome>,
+	): Promise<ControllerResult<undefined>> {
+		const connection = await this.connect();
+		if (!connection.success) return connection;
+		try {
+			const outcome = await task(this.gateway);
+			if (outcome.success) return ok(undefined);
+			return { success: false, error: outcome.error };
+		} catch (error) {
+			if (isConnectionError(error)) return this.connectionFailed(error);
+			return fail(error, fallback);
+		}
+	}
 
-			const indexes = await source.listIndexes().toArray();
-			const target = db.collection(targetName);
-			for (const index of indexes) {
-				if (index.name === '_id_') continue;
-				const { key, name, v, ...options } = index;
-				void v;
+	private get gateway(): CollectionGateway {
+		return {
+			collectionExists: async (dbName, collectionName) => {
+				const matches = await this.client
+					.db(dbName)
+					.listCollections({ name: collectionName }, { nameOnly: true })
+					.toArray();
+				return matches.length > 0;
+			},
+			copyDocuments: async (dbName, sourceName, targetName) => {
+				await this.client
+					.db(dbName)
+					.collection(sourceName)
+					.aggregate([{ $match: {} }, { $out: targetName }], this.queryOptions)
+					.toArray();
+			},
+			renameCollection: async (dbName, collectionName, newName) => {
+				await this.client.db(dbName).renameCollection(collectionName, newName);
+			},
+			listIndexes: async (dbName, collectionName) =>
+				this.client.db(dbName).collection(collectionName).listIndexes().toArray(),
+			createIndex: async (dbName, collectionName, key, options) =>
+				this.client
+					.db(dbName)
+					.collection(collectionName)
+					.createIndex(
+						key as IndexSpecification,
+						options as import('mongodb').CreateIndexesOptions,
+					),
+			dropCollectionIfExists: async (dbName, collectionName) => {
 				try {
-					await target.createIndex(key, { name, ...options });
-				} catch (indexError) {
-					console.warn(`Could not recreate index ${name} on ${targetName}:`, indexError);
+					await this.client.db(dbName).dropCollection(collectionName);
+				} catch (error) {
+					// 26 = NamespaceNotFound: there is nothing to clean up. Any other
+					// failure must propagate so the orchestrator can report that rollback
+					// failed instead of silently leaving a half-built target behind.
+					if (!(error instanceof MongoServerError && error.code === 26)) {
+						throw error;
+					}
 				}
-			}
-			return undefined;
-		});
+			},
+		};
 	}
 
 	public async listIndexes(

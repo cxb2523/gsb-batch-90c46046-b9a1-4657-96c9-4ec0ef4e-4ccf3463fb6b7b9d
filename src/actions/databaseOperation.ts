@@ -697,9 +697,31 @@ export const renameCollection = async (
 	newName: string,
 ): Promise<ActionResult> => {
 	const guard = await guardAccess({ database, collection, write: true });
-	if (!guard.allowed) return failure(guard.error);
+	if (!guard.allowed) {
+		audit({
+			action: 'collection.rename',
+			actor: describeActor(await getAccessContext()),
+			outcome: 'denied',
+			database,
+			collection,
+			target: newName,
+			detail: guard.error,
+		});
+		return failure(guard.error);
+	}
 	const targetGuard = await guardAccess({ database, collection: newName, write: true });
-	if (!targetGuard.allowed) return failure(targetGuard.error);
+	if (!targetGuard.allowed) {
+		audit({
+			action: 'collection.rename',
+			actor: describeActor(guard.ctx),
+			outcome: 'denied',
+			database,
+			collection,
+			target: newName,
+			detail: targetGuard.error,
+		});
+		return failure(targetGuard.error);
+	}
 
 	const invalid = validateCollectionName(newName);
 	if (invalid) return failure(invalid);
@@ -728,9 +750,31 @@ export const duplicateCollection = async (
 	targetName: string,
 ): Promise<ActionResult> => {
 	const readGuard = await guardAccess({ database, collection });
-	if (!readGuard.allowed) return failure(readGuard.error);
+	if (!readGuard.allowed) {
+		audit({
+			action: 'collection.duplicate',
+			actor: describeActor(await getAccessContext()),
+			outcome: 'denied',
+			database,
+			collection,
+			target: targetName,
+			detail: readGuard.error,
+		});
+		return failure(readGuard.error);
+	}
 	const writeGuard = await guardAccess({ database, collection: targetName, write: true });
-	if (!writeGuard.allowed) return failure(writeGuard.error);
+	if (!writeGuard.allowed) {
+		audit({
+			action: 'collection.duplicate',
+			actor: describeActor(readGuard.ctx),
+			outcome: 'denied',
+			database,
+			collection,
+			target: targetName,
+			detail: writeGuard.error,
+		});
+		return failure(writeGuard.error);
+	}
 
 	const invalid = validateCollectionName(targetName);
 	if (invalid) return failure(invalid);

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
 
 export async function resolve(specifier, context, nextResolve) {
@@ -27,7 +28,9 @@ export async function resolve(specifier, context, nextResolve) {
 		for (const ext of extensions) {
 			const full = resolvedPath + ext;
 			if (fs.existsSync(full) && fs.statSync(full).isFile()) {
-				return { url: new URL(`file://${full}${query}`).href, shortCircuit: true };
+				// pathToFileURL handles drive letters and backslashes on Windows;
+				// concatenating 'file://' + 'D:\\...' otherwise produces 'D:\\D:\\...'.
+				return { url: pathToFileURL(full).href + query, shortCircuit: true };
 			}
 		}
 	}
@@ -36,7 +39,10 @@ export async function resolve(specifier, context, nextResolve) {
 
 export async function load(url, context, nextLoad) {
 	const parsedUrl = new URL(url);
-	const pathname = parsedUrl.pathname;
+	if (parsedUrl.protocol !== 'file:') {
+		return nextLoad(url, context);
+	}
+	const pathname = fileURLToPath(parsedUrl);
 
 	if (pathname.endsWith('.json')) {
 		const content = fs.readFileSync(pathname, 'utf8');
