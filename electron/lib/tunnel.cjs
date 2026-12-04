@@ -146,9 +146,26 @@ class Tunnel {
     this.dst = dst // { host, port, proxy }
     this.refs = 0
     this.closed = false
-    this.forwardError = null
+    this.idle = null // pending idle-close timer, null while in use or closed
+    // forwardSeq stamps every forwarding failure; a lease snapshots the value
+    // when it is born and only reports failures newer than its snapshot, so a
+    // stale failure from another connection can never leak into its connect().
+    this.forwardSeq = 0
+    this.forwardError = null // the most recent forwarding failure message
+    // Sockets currently being forwarded, keyed by the socket, each tagged with
+    // the lease that opened it — a forwarding failure is attributed to that
+    // lease only and never bleeds into the other users of the tunnel.
+    this.forwarding = new Map()
+    // While a wrapped driver is inside connect(), its lease owns every new
+    // forwarded socket; null at all other times.
+    this.pendingLease = null
     this.hostKey = null // { fingerprint, isNew }
     this.ready = this.open()
+  }
+
+  noteForwardError(err) {
+    this.forwardSeq++
+    this.forwardError = err?.message || String(err)
   }
 
   async open() {
@@ -203,11 +220,16 @@ class Tunnel {
     const forward = (sock, done) => {
       client.forwardOut('127.0.0.1', sock.remotePort || 0, this.dst.host, this.dst.port, (err, stream) => {
         if (err) {
-          this.forwardError = err.message || String(err)
+          // Record the most recent failure on the tunnel and attribute it to
+          // the lease whose socket triggered this forward, so other leases
+          // sharing the connection keep a clean forwardError().
+          this.noteForwardError(err)
+          this.forwarding.get(sock)?.noteForward?.()
+          this.forwarding.delete(sock)
           sock.destroy()
           return
         }
-        this.forwardError = null
+        this.forwarding.delete(sock)
         done?.()
         sock.on('error', () => stream.destroy())
         stream.on('error', () => sock.destroy())
@@ -217,6 +239,7 @@ class Tunnel {
     // Plain forwarding, or (Oracle TLS) an HTTPS proxy that only goes to the database.
     const onSocket = this.dst.proxy
       ? (sock) => {
+          this.forwarding.set(sock, this.pendingLease || null)
           let head = ''
           const onData = (d) => {
             head += d.toString('latin1')
@@ -232,9 +255,12 @@ class Tunnel {
           }
           sock.on('data', onData)
           sock.on('error', () => {})
+          sock.on('close', () => this.forwarding.delete(sock))
         }
       : (sock) => {
+          this.forwarding.set(sock, this.pendingLease || null)
           sock.on('error', () => {})
+          sock.on('close', () => this.forwarding.delete(sock))
           forward(sock)
         }
     const server = (this.server = net.createServer(onSocket))
@@ -243,10 +269,14 @@ class Tunnel {
     if (this.closed) throw fail(t('O túnel SSH caiu.'))
   }
 
+  // Full teardown of the SSH connection and the local listener. Idempotent:
+  // only the first call (idle timer, an SSH-side drop, or a failed open) does
+  // anything, and it always takes the tunnel out of the pool so later
+  // acquire() calls build a fresh one.
   close() {
     if (this.closed) return
     this.closed = true
-    clearTimeout(this.idle)
+    this.clearIdle()
     if (pool.get(this.key) === this) pool.delete(this.key)
     try {
       this.server?.close()
@@ -255,11 +285,25 @@ class Tunnel {
       this.client?.end()
     } catch {}
   }
+
+  clearIdle() {
+    if (this.idle) {
+      clearTimeout(this.idle)
+      this.idle = null
+    }
+  }
 }
 
 /**
- * Opens (or reuses) the tunnel for a connection config. Returns
+ * Opens (or reuses) the tunnel for a connection config. Each successful call
+ * hands out exactly one lease, i.e. adds exactly one reference; the matching
+ * release() removes exactly that one. Returns
  * { config, release, info, forwardError() }; `config` is what the driver uses.
+ *
+ * forwardError() reports only the most recent forwarding failure attributed to
+ * this lease — a failure on another connection sharing the tunnel never leaks
+ * in. The tunnel attributes the sockets of a driver's connect() attempt via
+ * wrap(); callers using acquire() directly get the same object shape.
  */
 async function acquire(config, engine) {
   const ssh = config.ssh
@@ -273,30 +317,60 @@ async function acquire(config, engine) {
     tun = new Tunnel(key, ssh, dst)
     pool.set(key, tun)
   }
+  // One reference per lease. Re-acquiring a tunnel that is sitting in its idle
+  // window cancels the pending close and puts it back into active use.
   tun.refs++
-  clearTimeout(tun.idle)
+  tun.clearIdle()
   try {
     await tun.ready
   } catch (e) {
+    // The open failed: give this lease's reference back. A tunnel that never
+    // became ready carries no live users, so tear it down and take it out of
+    // the pool; other leases waiting on the same `ready` fail independently
+    // and merely release their own references (close() is idempotent).
     tun.refs--
     tun.close()
     throw e
   }
+  // Snapshot only once the tunnel is usable: forwarding failures from earlier
+  // leases (including ones that failed while this lease was still waiting on
+  // `ready`) must not surface as this lease's own connect() failure.
+  const seenForwardSeq = tun.forwardSeq
+  let lastFailureSeq = null // stamped only with failures of this lease's own forwards
   let released = false
-  return {
+  const lease = {
+    _tunnel: tun, // internal back-reference for forwarding attribution
     config: dst.apply(tun.localPort),
     info: { via: `${ssh.user ? ssh.user + '@' : ''}${ssh.host}${Number(ssh.port) && Number(ssh.port) !== 22 ? ':' + ssh.port : ''}`, target: `${dst.host}:${dst.port}`, hostKey: tun.hostKey },
-    forwardError: () => tun.forwardError,
+    // Called by the tunnel when a socket attributed to this lease fails to
+    // forward; stamps the failure's sequence so forwardError() can show it.
+    noteForward() {
+      if (tun.forwardSeq > seenForwardSeq) lastFailureSeq = tun.forwardSeq
+    },
+    forwardError: () => (lastFailureSeq === tun.forwardSeq ? tun.forwardError : null),
     release() {
+      // Idempotent: a lease can only ever remove its own single reference.
       if (released) return
       released = true
-      if (--tun.refs <= 0) {
-        clearTimeout(tun.idle)
-        tun.idle = setTimeout(() => tun.refs <= 0 && tun.close(), IDLE_CLOSE_MS)
+      if (tun.closed) {
+        // The SSH side went away on its own; no timer, no pool entry to fix.
+        if (tun.refs > 0) tun.refs--
+        return
+      }
+      tun.refs--
+      if (tun.refs <= 0) {
+        // Last user gone: arm the delayed close instead of closing outright,
+        // so a quick reconnect reuses the warm tunnel.
+        tun.clearIdle()
+        tun.idle = setTimeout(() => {
+          tun.idle = null
+          if (!tun.closed && tun.refs <= 0) tun.close()
+        }, IDLE_CLOSE_MS)
         tun.idle.unref?.()
       }
     },
   }
+  return lease
 }
 
 // Wraps a driver so connect() opens the tunnel first and disconnect() lets it go.
@@ -307,23 +381,43 @@ function wrap(d, config, engine) {
   let lease = null
   d.sourceConfig = config
   d.connect = async () => {
-    lease = await acquire(config, engine)
-    d.config = lease.config
+    // A driver asked to connect while already holding a lease (a reconnect
+    // without disconnect) must first return the old one, or that reference
+    // leaks and the tunnel can never be reclaimed.
+    if (lease) {
+      lease.release()
+      lease = null
+    }
+    const newLease = await acquire(config, engine)
+    lease = newLease
+    d.config = newLease.config
+    // Attribute every forwarded socket the driver opens while connecting to
+    // this lease, so a forwarding failure surfaces on its forwardError() only.
+    const tunFor = newLease._tunnel
+    tunFor.pendingLease = newLease
     try {
       await connect()
     } catch (e) {
-      const why = lease.forwardError()
-      lease.release()
-      lease = null
+      // connect() failed: the tunnel lease is still ours and must be given
+      // back here. Other leases on the same tunnel keep their references and
+      // stay connected — release only drops this one.
+      const why = newLease.forwardError()
+      newLease.release()
+      if (lease === newLease) lease = null
       d.config = config
       if (why) throw fail(t('O servidor SSH não conseguiu abrir {target}: {error}. Lembre que o host e a porta do banco são vistos a partir do servidor SSH.', { target: `${endpoint(config, engine).host}:${endpoint(config, engine).port}`, error: why }))
       throw e
+    } finally {
+      if (tunFor.pendingLease === newLease) tunFor.pendingLease = null
     }
   }
   d.disconnect = async () => {
     try {
       await disconnect()
     } finally {
+      // Idempotent by contract: a second disconnect (or one after a failed
+      // connect that already released) must not touch the reference count
+      // again — release() itself ignores the extra call.
       lease?.release()
       lease = null
     }
@@ -336,4 +430,9 @@ function closeAll() {
   for (const tun of [...pool.values()]) tun.close()
 }
 
-module.exports = { setStore, wants, wrap, acquire, endpoint, closeAll }
+// Diagnostics/tests: how many tunnels are currently pooled (open or idle).
+function pooledCount() {
+  return pool.size
+}
+
+module.exports = { setStore, wants, wrap, acquire, endpoint, closeAll, pooledCount }
