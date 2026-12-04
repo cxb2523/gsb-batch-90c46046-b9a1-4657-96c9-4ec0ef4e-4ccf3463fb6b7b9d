@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphite — Free Database Client for PostgreSQL, MySQL, MongoDB &amp; 21 more</title>
+  <meta name="description" content="Free, open-source database GUI for macOS, Windows and Linux. Query and edit PostgreSQL, MySQL, SQL Server, Oracle, MongoDB, Redis, DynamoDB, ClickHouse and 16 more, with a built-in AI assistant and MCP server.">
+  <meta name="keywords" content="database client, database GUI, SQL client, SQL editor, free database tool, open source database client, PostgreSQL GUI, MySQL client, MongoDB GUI, Redis GUI, SQL Server client, Oracle client, DynamoDB GUI, ClickHouse client, DuckDB, SQLite browser, DBeaver alternative, TablePlus alternative, DataGrip alternative, Beekeeper Studio alternative, MCP server, AI SQL assistant">
+  <meta name="author" content="Julio Zimmermann">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://julioczn.github.io/graphite/" data-canonical>
+  <link rel="alternate" hreflang="en" href="https://julioczn.github.io/graphite/">
+  <link rel="alternate" hreflang="pt-BR" href="https://julioczn.github.io/graphite/?lang=pt">
+  <link rel="alternate" hreflang="es" href="https://julioczn.github.io/graphite/?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://julioczn.github.io/graphite/">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Graphite">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="Graphite — every database, one fast app">
+  <meta property="og:description" content="SQL, NoSQL and cloud warehouses: 24 databases in one free, open-source desktop app for macOS, Windows and Linux, with an AI assistant that asks before it writes.">
+  <meta property="og:url" content="https://julioczn.github.io/graphite/">
+  <meta property="og:image" content="https://julioczn.github.io/graphite/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Graphite: every database, one fast app. 24 databases, free and open source, for macOS, Windows and Linux">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Graphite — every database, one fast app">
+  <meta name="twitter:description" content="SQL, NoSQL and cloud warehouses: 24 databases in one free, open-source desktop app for macOS, Windows and Linux, with an AI assistant that asks before it writes.">
+  <meta name="twitter:image" content="https://julioczn.github.io/graphite/assets/og.png">
+  <meta name="twitter:image:alt" content="Graphite: every database, one fast app">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Graphite",
+  "alternateName": "Graphite database client",
+  "description": "Free, open-source desktop database client for 24 SQL, NoSQL and cloud warehouse databases, with a built-in AI assistant and MCP server.",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Database client",
+  "operatingSystem": "macOS, Windows 10, Windows 11, Linux",
+  "url": "https://julioczn.github.io/graphite/",
+  "downloadUrl": "https://github.com/julioczn/graphite/releases/latest",
+  "installUrl": "https://julioczn.github.io/graphite/#download",
+  "screenshot": [
+    "https://julioczn.github.io/graphite/assets/screenshots/query.png",
+    "https://julioczn.github.io/graphite/assets/screenshots/table.png",
+    "https://julioczn.github.io/graphite/assets/screenshots/er.png"
+  ],
+  "image": "https://julioczn.github.io/graphite/assets/og.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Julio Zimmermann",
+    "url": "https://github.com/julioczn"
+  },
+  "sameAs": [
+    "https://github.com/julioczn/graphite"
+  ],
+  "inLanguage": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "featureList": [
+    "SQL editor with autocomplete",
+    "Several connections at once, side by side",
+    "Editable data grid for SQL and NoSQL",
+    "ER diagrams",
+    "Backup, restore and export",
+    "AI assistant (bring your own key)",
+    "Built-in MCP server",
+    "Workspaces synced to your GitHub",
+    "Import connections from 13 tools"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Graphite free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Graphite is free and open source under the MIT license: no account, no ads, no telemetry and no paid tier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which databases does Graphite support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "24: PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, CockroachDB, TiDB, Firebird, GreengageDB, libSQL / Turso, ClickHouse, DuckDB, Trino, StarRocks, Snowflake, BigQuery, Amazon Redshift, MongoDB, Redis / Valkey, Apache Cassandra, ScyllaDB, Amazon DynamoDB and SurrealDB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it run on Windows, macOS and Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. macOS on Apple Silicon and Intel; Windows 10 and 11, with an installer or a portable zip; and Linux, with packages for Debian and Ubuntu (.deb), Fedora, RHEL and Rocky (.rpm), Arch, and a portable AppImage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Graphite an alternative to DBeaver, TablePlus, DataGrip or Beekeeper Studio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It covers the same daily work (browsing, querying, editing rows in the grid, ER diagrams, backup and export) for SQL and NoSQL databases in one app. It also imports your saved connections from 13 tools, including DBeaver, DataGrip, Beekeeper Studio, TablePlus, Navicat, pgAdmin, MySQL Workbench and HeidiSQL."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use AI with my databases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with your own key. The built-in assistant works with the Anthropic API or any OpenAI-compatible provider, including local models with Ollama or LM Studio. Claude Code, Cursor, VS Code and Claude Desktop can use your connections through the built-in MCP server. Every write waits for your approval."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are my passwords stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only on your computer, encrypted with the operating system's keychain. When you sync a workspace to your GitHub repository, passwords stay behind."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="Graphite">
+        <img src="assets/icon.svg" width="28" height="28" alt="">
+        <span>Graphite</span>
+      </a>
+      <nav class="links" aria-label="Sections">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#databases" data-i18n="nav.dbs">Databases</a>
+        <a href="#ai" data-i18n="nav.ai">AI &amp; agents</a>
+        <a href="#compare" data-i18n="nav.compare">Compare</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
+      </nav>
+      <div class="nav-end">
+        <label class="lang">
+          <span class="sr" data-i18n="nav.language">Language</span>
+          <select id="lang" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="pt">PT</option>
+            <option value="es">ES</option>
+          </select>
+        </label>
+        <a class="gh" href="https://github.com/julioczn/graphite" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <a class="pill rise" style="--d:0ms" href="https://github.com/julioczn/graphite/blob/main/CHANGELOG.md">
+          <span class="pill-tag" data-version>Changelog</span>
+          <span data-i18n="hero.changelog">See what's new in every version</span>
+          <span class="pill-arrow" aria-hidden="true">→</span>
+        </a>
+        <h1 class="rise" style="--d:80ms" data-i18n="hero.title">Every database.<br><span class="grad">One fast app.</span></h1>
+        <p class="typed-line rise" style="--d:160ms">
+          <span data-i18n="hero.verb">Query, edit and explore</span>
+          <span class="typed-box"><span class="typed" data-typed aria-hidden="true">PostgreSQL</span><span class="caret" aria-hidden="true"></span></span>
+          <span class="sr" data-i18n="hero.verb.sr">PostgreSQL, MySQL, MongoDB, Redis, DynamoDB and 19 more databases</span>
+        </p>
+        <p class="lead rise" style="--d:240ms" data-i18n="hero.lead">SQL, NoSQL and cloud warehouses, side by side in one free desktop app. Bring your own AI — a built-in assistant and an MCP server for Claude Code, Cursor and friends — and nothing gets written without your OK.</p>
+        <div class="cta rise" style="--d:320ms">
+          <a class="btn primary big" data-dl="primary" href="https://github.com/julioczn/graphite/releases/latest">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-dl-label data-i18n="hero.download">Download</span>
+          </a>
+          <a class="btn big" href="https://github.com/julioczn/graphite">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 00-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 014 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 008 .2z"/></svg>
+            <span data-i18n="hero.star">Star on GitHub</span>
+          </a>
+        </div>
+        <p class="fine rise" style="--d:380ms"><span data-i18n="hero.fine">macOS · Windows · Linux (.deb, .rpm, Arch, AppImage) · Free, no account, no telemetry</span> · <span data-version>MIT</span></p>
+
+        <ul class="stats rise" style="--d:440ms">
+          <li><b>24</b><span data-i18n="st.db">databases in one app</span></li>
+          <li><b>6</b><span data-i18n="st.nosql">NoSQL engines, editable in the grid</span></li>
+          <li><b>3</b><span data-i18n="st.ai">ways to bring AI: cloud, local or MCP</span></li>
+          <li><b>0</b><span data-i18n="st.tel">accounts, ads or telemetry</span></li>
+        </ul>
+
+        <div class="stage rise" style="--d:520ms">
+          <div class="tabs" role="tablist" aria-label="Screenshots">
+            <button role="tab" aria-selected="true" data-shot="query" data-i18n="show.query">SQL editor</button>
+            <button role="tab" aria-selected="false" data-shot="table" data-i18n="show.table">Edit data</button>
+            <button role="tab" aria-selected="false" data-shot="er" data-i18n="show.er">ER diagrams</button>
+            <button role="tab" aria-selected="false" data-shot="mcp" data-i18n="show.mcp">MCP for agents</button>
+          </div>
+          <figure class="shot hero-shot">
+            <img data-shot-img="query" src="assets/screenshots/query.png" width="2880" height="1800" alt="Graphite running a SQL query with JOINs and showing the results grid" data-i18n-alt="alt.query">
+            <img data-shot-img="table" hidden loading="lazy" src="assets/screenshots/table.png" width="2880" height="1800" alt="Editing a table's rows in the grid" data-i18n-alt="alt.table">
+            <img data-shot-img="er" hidden loading="lazy" src="assets/screenshots/er.png" width="2880" height="1800" alt="ER diagram of the demo database" data-i18n-alt="alt.er">
+            <img data-shot-img="mcp" hidden loading="lazy" src="assets/screenshots/mcp.png" width="2880" height="1800" alt="MCP server settings with ready-to-copy client configuration" data-i18n-alt="alt.mcp">
+          </figure>
+        </div>
+      </div>
+
+      <div class="marquee" aria-label="Supported databases" data-i18n-aria="marquee">
+        <ul class="marquee-track">
+          <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>SQLite</li><li>Redis</li><li>SQL Server</li><li>Oracle</li><li>ClickHouse</li><li>DynamoDB</li><li>MariaDB</li><li>DuckDB</li><li>Cassandra</li><li>Snowflake</li><li>BigQuery</li><li>CockroachDB</li><li>SurrealDB</li><li>Trino</li><li>TiDB</li><li>ScyllaDB</li><li>Redshift</li><li>StarRocks</li><li>Firebird</li><li>LibSQL / Turso</li><li>GreengageDB</li><li>Valkey</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="features" class="wrap section">
+      <h2 class="reveal" data-i18n="features.title">Everything you reach for every day</h2>
+      <p class="sub" data-i18n="features.sub">Built to be quick with the keyboard and careful with your data.</p>
+      <div class="grid">
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          <h3 data-i18n="f1.t">24 databases, one app</h3>
+          <p data-i18n="f1.d">Relational, analytics, cloud warehouses and NoSQL, with saved connections, passwords encrypted by your OS keychain, and a demo database to try things — in English, Português or Español.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+          <h3 data-i18n="f2.t">A real SQL editor</h3>
+          <p data-i18n="f2.d">Autocomplete for tables and columns, run everything or just the statement under the cursor, several results per run with a row limit you pick in the status bar, and snippets like <code>sel</code>, <code>ij</code> or <code>ups</code>.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM12 4v16"/></svg>
+          <h3 data-i18n="f8.t">Several databases, side by side</h3>
+          <p data-i18n="f8.d">Open as many connections as you need, each in its own tab, and put two next to each other to compare. Each keeps its own tabs, results and transaction.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 10v9"/></svg>
+          <h3 data-i18n="f3.t">Edit any grid, SQL or NoSQL</h3>
+          <p data-i18n="f3.d">Double-click to edit, set NULL, delete rows, then apply it all at once — all or nothing. Tables, query results, MongoDB, Redis, Cassandra, DynamoDB and SurrealDB.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>
+          <h3 data-i18n="f4.t">Generate SQL from tables</h3>
+          <p data-i18n="f4.d">Right-click a table for SELECT with JOINs that follow the foreign keys, INSERT, UPDATE or DELETE — ready to fill in.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>
+          <h3 data-i18n="f5.t">ER diagrams</h3>
+          <p data-i18n="f5.d">Automatic layout, inferred relations when the database has no foreign keys, search, keys-only view, SVG and PNG export.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <h3 data-i18n="f6.t">Backup, restore, export</h3>
+          <p data-i18n="f6.d">.sql and .sql.gz backups without pg_dump or mysqldump, streamed restore, and exports to CSV, JSON or INSERTs with no row limit.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+          <h3 data-i18n="f7.t">Transactions your way</h3>
+          <p data-i18n="f7.d">Auto-commit or manual mode per connection with commit and rollback. On PostgreSQL each statement gets a savepoint, so one error doesn't sink the transaction.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 017 0v3M12 15v2"/></svg>
+          <h3 data-i18n="f9.t">Secure connections</h3>
+          <p data-i18n="f9.d">SSH tunnels through a bastion, TLS that verifies the server's certificate by default, your own CA, and client certificates for mutual TLS. Passwords and keys stay encrypted on your machine.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          <h3 data-i18n="f10.t">Workspaces in your own GitHub</h3>
+          <p data-i18n="f10.d">Group connections, saved queries, snippets and open tabs per project, and sync them through a private repository of yours — readable files, one commit per sync. Passwords never leave your machine.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <h3 data-i18n="f11.t">Bring your connections</h3>
+          <p data-i18n="f11.d">Import from DBeaver, DataGrip, TablePlus, Beekeeper Studio, pgAdmin, Navicat, MySQL Workbench, HeidiSQL and 5 more. Saved passwords come along when the tool keeps them in its own files.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>
+          <h3 data-i18n="f12.t">Picks up where you left off</h3>
+          <p data-i18n="f12.d">Tabs come back when you reconnect, even on another computer. Your own snippets expand in the editor. And the app updates itself, checked against GitHub's SHA-256.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="databases" class="wrap section">
+      <h2 class="reveal" data-i18n="db.title">Your databases, all in one place</h2>
+      <p class="sub" data-i18n="db.sub">Each one with its own query language, catalog and quirks — tested against real servers, except the ones marked beta.</p>
+      <div class="dbs">
+        <article class="card reveal">
+          <h3 data-i18n="db.rel">Relational</h3>
+          <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>SQLite</li><li>SQL Server</li><li>Oracle</li><li>CockroachDB</li><li>TiDB</li><li>Firebird</li><li>GreengageDB</li><li>LibSQL / Turso</li></ul>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="db.ana">Analytics</h3>
+          <ul class="chips"><li>ClickHouse</li><li>DuckDB</li><li>Trino</li><li>StarRocks</li></ul>
+          <h3 data-i18n="db.cloud">Cloud warehouses</h3>
+          <ul class="chips"><li>Snowflake <span class="beta">beta</span></li><li>BigQuery <span class="beta">beta</span></li><li>Amazon Redshift <span class="beta">beta</span></li></ul>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="db.nosql">NoSQL</h3>
+          <ul class="chips"><li>MongoDB</li><li>Redis / Valkey</li><li>Apache Cassandra</li><li>ScyllaDB</li><li>Amazon DynamoDB</li><li>SurrealDB</li></ul>
+          <p class="note" data-i18n="db.nosql.d">All editable in the grid, with key columns locked. Queries use each database's own language.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ai" class="wrap section">
+      <div class="split">
+        <div>
+          <p class="eyebrow" data-i18n="ai.eyebrow">AI, on your terms</p>
+          <h2 data-i18n="ai.title">Plug in your own AI. Keep the final say.</h2>
+          <p class="sub" data-i18n="ai.sub">Use the built-in assistant with the Anthropic API or any OpenAI-compatible provider — including local models with Ollama or LM Studio — or let Claude Code, Cursor, VS Code and Claude Desktop use your connections through MCP.</p>
+          <ul class="checks">
+            <li><b data-i18n="ai.c1.t">Reads are read-only, for real.</b> <span data-i18n="ai.c1.d">Where the database can enforce it (PostgreSQL, MySQL, Oracle, Trino…), reads run without asking, with a timeout and a row limit, and writes disguised as reads fail. Elsewhere, every query waits for you.</span></li>
+            <li><b data-i18n="ai.c2.t">Every write needs your approval.</b> <span data-i18n="ai.c2.d">You see who asked, where, and each statement. Approved scripts run in a transaction.</span></li>
+            <li><b data-i18n="ai.c3.t">Your keys stay yours.</b> <span data-i18n="ai.c3.d">Encrypted on your machine, one per provider, never shown again or sent anywhere else.</span></li>
+            <li><b data-i18n="ai.c4.t">Local-only MCP server.</b> <span data-i18n="ai.c4.d">Listens on 127.0.0.1 with a token and refuses browser requests. Every call is logged.</span></li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="assets/screenshots/approval.png" width="2880" height="1800" loading="lazy" alt="Approval dialog: an MCP agent asks to run an UPDATE and Graphite waits for the user" data-i18n-alt="alt.approval">
+        </figure>
+      </div>
+      <div class="mcp">
+        <div>
+          <h3 data-i18n="mcp.title">Connect an agent in one line</h3>
+          <p data-i18n="mcp.d">Turn on the MCP server in AI and agents → External agents and copy the command for your client. Graphite shows the exact config with your token.</p>
+        </div>
+        <pre><code><span class="muted">$</span> claude mcp add --transport http graphite \
+    http://127.0.0.1:7329/mcp \
+    --header "Authorization: Bearer &lt;token&gt;"</code></pre>
+      </div>
+    </section>
+
+    <section id="compare" class="wrap section">
+      <p class="eyebrow reveal" data-i18n="cmp.eyebrow">Benchmark</p>
+      <h2 class="reveal" data-i18n="cmp.title">How Graphite compares</h2>
+      <p class="sub" data-i18n="cmp.sub">The free versions of the database clients people use most, side by side — including where Graphite falls short.</p>
+      <div class="cmp-scroll reveal" tabindex="0" role="region" aria-labelledby="cmp-cap">
+        <table class="cmp">
+          <caption id="cmp-cap" class="sr" data-i18n="cmp.title">How Graphite compares</caption>
+          <thead><tr><th scope="col" data-i18n="cmp.feature">Free version</th><th scope="col" class="me">Graphite</th><th scope="col">DBeaver CE</th><th scope="col">DataGrip</th><th scope="col">TablePlus</th><th scope="col">Beekeeper Studio</th><th scope="col">pgAdmin 4</th><th scope="col">Navicat</th><th scope="col">DbGate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="cmp.r.price">Price</th><td class="y"><span data-i18n="cmp.free">Free</span></td><td class="t"><span data-i18n="cmp.p.dbeaver">Free · PRO from $113/yr</span></td><td class="t"><span data-i18n="cmp.p.datagrip">Free for non-commercial use · $109/yr</span></td><td class="t"><span data-i18n="cmp.p.tableplus">Free with limits (2 tabs) · from $99</span></td><td class="t"><span data-i18n="cmp.p.beekeeper">Free · paid from $9/mo</span></td><td class="t"><span data-i18n="cmp.free">Free</span></td><td class="t"><span data-i18n="cmp.p.navicat">Lite free · Premium $749.99/yr</span></td><td class="t"><span data-i18n="cmp.p.dbgate">Free · Premium $120/yr</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.oss">Open source</th><td class="y"><span>MIT</span></td><td class="t"><span>Apache-2.0</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="t"><span data-i18n="cmp.o.bk">GPL-3.0 (Community)</span></td><td class="t"><span>PostgreSQL License</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="t"><span>GPL-3.0</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.os">Platforms</th><td class="y"><span>macOS · Windows · Linux</span></td><td class="t"><span>macOS · Windows · Linux</span></td><td class="t"><span>macOS · Windows · Linux</span></td><td class="t"><span>macOS · Windows · Linux</span></td><td class="t"><span>macOS · Windows · Linux</span></td><td class="t"><span>macOS · Windows · Linux</span></td><td class="t"><span>macOS · Windows · Linux</span></td><td class="t"><span>macOS · Windows · Linux</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.nosql">MongoDB and Redis, free</th><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.pro">PRO only</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.n.bk">Redis; MongoDB paid</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.wh">Snowflake and BigQuery, free</th><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.w.bk">BigQuery; Snowflake paid</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="p"><span data-i18n="cmp.w.nv">Snowflake</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.more">DynamoDB, SurrealDB, Turso, free</th><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.m.db">Turso</span></td><td class="p"><span data-i18n="cmp.m.dg">DynamoDB</span></td><td class="p"><span data-i18n="cmp.m.tp">DynamoDB, Turso</span></td><td class="p"><span data-i18n="cmp.paid">Paid</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="p"><span data-i18n="cmp.paid">Paid</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.ai">Built-in AI with your own key or a local model, free</th><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.a.db">OpenAI or Copilot; others PRO</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span data-i18n="cmp.yes1">✓ ¹</span></td><td class="p"><span data-i18n="cmp.paid">Paid</span></td><td class="y"><span data-i18n="cmp.a.pg">✓ off by default</span></td><td class="p"><span data-i18n="cmp.paid">Paid</span></td><td class="p"><span data-i18n="cmp.paid">Paid</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.mcp">MCP server for agents (Claude Code, Cursor…)</th><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.pro">PRO only</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span data-i18n="cmp.yes1">✓ ¹</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="p"><span data-i18n="cmp.ro">Read-only</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.multi">Several connections at once, side by side</th><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.c.win">Side by side only in separate windows</span></td><td class="p"><span data-i18n="cmp.c.bk">One connection per window</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.c.win">Side by side only in separate windows</span></td><td class="p"><span data-i18n="cmp.c.dbg">Side by side in Premium only</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.sync">Sync connections and saved queries</th><td class="y"><span data-i18n="cmp.s.g">Your private GitHub repo, free</span></td><td class="p"><span data-i18n="cmp.s.db">Git in Enterprise and Ultimate</span></td><td class="p"><span data-i18n="cmp.s.dg">Project files in your VCS</span></td><td class="p"><span data-i18n="cmp.s.tp">Connections via iCloud or Dropbox</span></td><td class="p"><span data-i18n="cmp.s.bk">Cloud workspaces, paid</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="p"><span data-i18n="cmp.s.nv">Navicat Cloud</span></td><td class="p"><span data-i18n="cmp.s.dbg">Cloud, 5 free connections</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.import">Import connections from other tools</th><td class="y"><span data-i18n="cmp.i.g">13 tools</span></td><td class="p"><span data-i18n="cmp.i.db">6 tools</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td><td class="n"><span aria-hidden="true">—</span><span class="sr" data-i18n="cmp.no">No</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.er">ER diagrams, free</th><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.paid">Paid</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.prem">Premium only</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.backup">Backup and restore</th><td class="y"><span data-i18n="cmp.b.g">Built in, no pg_dump needed</span></td><td class="p"><span data-i18n="cmp.b.db">Via pg_dump / mysqldump</span></td><td class="p"><span data-i18n="cmp.b.dg">Via external tools</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.paid">Paid</span></td><td class="y"><span aria-hidden="true">✓</span><span class="sr" data-i18n="cmp.yes">Yes</span></td><td class="p"><span data-i18n="cmp.prem">Premium only</span></td><td class="p"><span data-i18n="cmp.b.dbg">Partly</span></td></tr>
+            <tr><th scope="row" data-i18n="cmp.r.size">macOS download (Apple Silicon)</th><td class="num">173 MB</td><td class="num">124 MB</td><td class="num">1.18 GB</td><td class="num">165 MB</td><td class="num">378 MB</td><td class="num">234 MB</td><td class="num">331 MB</td><td class="num">202 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sizes reveal">
+        <h3 data-i18n="cmp.size.t">Download size</h3>
+        <p data-i18n="cmp.size.d">macOS, Apple Silicon, latest release of each. Smaller is better.</p>
+        <ol class="bars" aria-label="Download size">
+          <li class="bar" title="DBeaver CE 26.2.5: 124 MB"><span class="bn">DBeaver CE <small>26.2.5</small></span><span class="bt"><span class="bf" style="width:10.6%"></span></span><span class="bv">124 MB</span></li>
+          <li class="bar" title="TablePlus 27.4.0: 165 MB"><span class="bn">TablePlus <small>27.4.0</small></span><span class="bt"><span class="bf" style="width:14.0%"></span></span><span class="bv">165 MB</span></li>
+          <li class="bar me" title="Graphite 0.13.0: 173 MB"><span class="bn">Graphite <small>0.13.0</small></span><span class="bt"><span class="bf" style="width:14.7%"></span></span><span class="bv">173 MB</span></li>
+          <li class="bar" title="DbGate 7.3.6: 202 MB"><span class="bn">DbGate <small>7.3.6</small></span><span class="bt"><span class="bf" style="width:17.2%"></span></span><span class="bv">202 MB</span></li>
+          <li class="bar" title="pgAdmin 4 9.19: 234 MB"><span class="bn">pgAdmin 4 <small>9.19</small></span><span class="bt"><span class="bf" style="width:19.9%"></span></span><span class="bv">234 MB</span></li>
+          <li class="bar" title="Navicat 18: 331 MB"><span class="bn">Navicat <small>18</small></span><span class="bt"><span class="bf" style="width:28.1%"></span></span><span class="bv">331 MB</span></li>
+          <li class="bar" title="Beekeeper Studio 6.3.3: 378 MB"><span class="bn">Beekeeper Studio <small>6.3.3</small></span><span class="bt"><span class="bf" style="width:32.1%"></span></span><span class="bv">378 MB</span></li>
+          <li class="bar" title="DataGrip 2026.3: 1.18 GB"><span class="bn">DataGrip <small>2026.3</small></span><span class="bt"><span class="bf" style="width:100.0%"></span></span><span class="bv">1.18 GB</span></li>
+        </ol>
+      </div>
+      <p class="cmp-note"><span data-i18n="cmp.note">Checked on 23 November 2026 against each vendor&#x27;s own site, pricing page, docs and releases. ✓ means included in the free version; — means not offered, or not found in the vendor&#x27;s docs. Prices in US dollars, lowest paid tier. ¹ TablePlus doesn&#x27;t say whether AI and MCP work in its free version.</span> <a href="https://github.com/julioczn/graphite/issues/new" data-i18n="cmp.fix">Something out of date? Open an issue.</a></p>
+    </section>
+
+    <section id="download" class="wrap section">
+      <h2 class="reveal" data-i18n="dl.title">Download</h2>
+      <p class="sub"><span data-i18n="dl.sub">Free, no account, no telemetry.</span> <span data-version-line></span></p>
+      <div class="dl">
+        <article class="card reveal">
+          <h3>macOS</h3>
+          <p data-i18n="dl.mac">Apple Silicon (M1 and newer) or Intel.</p>
+          <div class="row">
+            <a class="btn primary" data-dl="mac-arm64" href="https://github.com/julioczn/graphite/releases/latest">Apple Silicon · .dmg</a>
+            <a class="btn" data-dl="mac-x64" href="https://github.com/julioczn/graphite/releases/latest">Intel · .dmg</a>
+          </div>
+          <details>
+            <summary data-i18n="dl.gk.t">“Graphite can't be opened”?</summary>
+            <p data-i18n="dl.gk.d">The app isn't notarized by Apple yet. Open System Settings → Privacy &amp; Security and click “Open Anyway”, or run:</p>
+            <pre><code>xattr -dr com.apple.quarantine /Applications/Graphite.app</code></pre>
+          </details>
+        </article>
+        <article class="card reveal">
+          <h3>Windows</h3>
+          <p data-i18n="dl.win">Windows 10 or 11, x64. The installer needs no admin rights and keeps the app up to date; or use the portable zip.</p>
+          <div class="row">
+            <a class="btn primary" data-dl="win" href="https://github.com/julioczn/graphite/releases/latest" data-i18n="dl.win.setup">Installer · .exe</a>
+            <a class="btn" data-dl="win-zip" href="https://github.com/julioczn/graphite/releases/latest" data-i18n="dl.win.zip">Portable · .zip</a>
+          </div>
+          <details>
+            <summary data-i18n="dl.ss.t">“Windows protected your PC”?</summary>
+            <p data-i18n="dl.ss.d">The installer isn't code-signed yet, so SmartScreen asks first. Click “More info”, then “Run anyway”.</p>
+          </details>
+        </article>
+        <article class="card reveal">
+          <h3>Linux</h3>
+          <p data-i18n="dl.linux">x64. The packages set up the menu entry and the graphite command; the AppImage runs on any distribution.</p>
+          <div class="row">
+            <a class="btn primary" data-dl="deb" href="https://github.com/julioczn/graphite/releases/latest">Debian / Ubuntu · .deb</a>
+            <a class="btn" data-dl="rpm" href="https://github.com/julioczn/graphite/releases/latest">Fedora / RHEL / Rocky · .rpm</a>
+            <a class="btn" data-dl="pacman" href="https://github.com/julioczn/graphite/releases/latest">Arch / Manjaro</a>
+            <a class="btn" data-dl="appimage" href="https://github.com/julioczn/graphite/releases/latest">AppImage</a>
+          </div>
+          <pre><code>sudo apt install ./graphite_*_amd64.deb
+sudo dnf install ./graphite-*.x86_64.rpm
+sudo pacman -U ./graphite-dbclient-*-x86_64.pacman</code></pre>
+        </article>
+      </div>
+      <p class="dl-src"><strong data-i18n="dl.src.t">From source</strong> · <span data-i18n="dl.src.d">Node.js 22+:</span> <code>git clone https://github.com/julioczn/graphite &amp;&amp; cd graphite &amp;&amp; npm install &amp;&amp; npm start</code></p>
+      <div class="dl-note">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>
+        <p><strong data-i18n="dl.upd.t">Install once, it keeps itself up to date.</strong>
+          <span data-i18n="dl.upd.d">Graphite notices new releases, shows what changed, downloads the right package, verifies it against GitHub's SHA-256 and restarts on the new version. From 0.9.0 on; you can turn the check off.</span></p>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section">
+      <h2 class="reveal" data-i18n="faq.title">Frequently asked questions</h2>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary data-i18n="faq.q1">Is Graphite free?</summary>
+          <p data-i18n="faq.a1">Yes. Graphite is free and open source under the MIT license: no account, no ads, no telemetry and no paid tier.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q2">Which databases does Graphite support?</summary>
+          <p data-i18n="faq.a2">24: PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, CockroachDB, TiDB, Firebird, GreengageDB, libSQL / Turso, ClickHouse, DuckDB, Trino, StarRocks, Snowflake, BigQuery, Amazon Redshift, MongoDB, Redis / Valkey, Apache Cassandra, ScyllaDB, Amazon DynamoDB and SurrealDB.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q3">Does it run on Windows, macOS and Linux?</summary>
+          <p data-i18n="faq.a3">Yes. macOS on Apple Silicon and Intel; Windows 10 and 11, with an installer or a portable zip; and Linux, with packages for Debian and Ubuntu (.deb), Fedora, RHEL and Rocky (.rpm), Arch, and a portable AppImage.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q4">Is Graphite an alternative to DBeaver, TablePlus, DataGrip or Beekeeper Studio?</summary>
+          <p data-i18n="faq.a4">It covers the same daily work (browsing, querying, editing rows in the grid, ER diagrams, backup and export) for SQL and NoSQL databases in one app. It also imports your saved connections from 13 tools, including DBeaver, DataGrip, Beekeeper Studio, TablePlus, Navicat, pgAdmin, MySQL Workbench and HeidiSQL.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q5">Can I use AI with my databases?</summary>
+          <p data-i18n="faq.a5">Yes, with your own key. The built-in assistant works with the Anthropic API or any OpenAI-compatible provider, including local models with Ollama or LM Studio. Claude Code, Cursor, VS Code and Claude Desktop can use your connections through the built-in MCP server. Every write waits for your approval.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q6">Where are my passwords stored?</summary>
+          <p data-i18n="faq.a6">Only on your computer, encrypted with the operating system&#x27;s keychain. When you sync a workspace to your GitHub repository, passwords stay behind.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="final reveal">
+        <img src="assets/icon.svg" width="64" height="64" alt="">
+        <h2 data-i18n="final.t">Stop juggling database clients.</h2>
+        <p class="sub" data-i18n="final.d">Postgres in the morning, Mongo after lunch, that DynamoDB table at 2 a.m. — one app, one shortcut, one place for your connections.</p>
+        <div class="cta">
+          <a class="btn primary big" data-dl="primary" href="https://github.com/julioczn/graphite/releases/latest">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-dl-label data-i18n="hero.download">Download</span>
+          </a>
+          <a class="btn big" href="#download" data-i18n="hero.other">All platforms</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>Graphite · <span data-i18n="foot.license">MIT license</span> · © Julio Zimmermann</span>
+      <span class="foot-links">
+        <a href="https://github.com/julioczn/graphite">GitHub</a>
+        <a href="https://github.com/julioczn/graphite/releases" data-i18n="foot.releases">Releases</a>
+        <a href="https://github.com/julioczn/graphite/blob/main/CHANGELOG.md" data-i18n="foot.changelog">Changelog</a>
+        <a href="#faq" data-i18n="foot.faq">FAQ</a>
+        <a href="https://github.com/julioczn/graphite/issues" data-i18n="foot.issues">Report an issue</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
